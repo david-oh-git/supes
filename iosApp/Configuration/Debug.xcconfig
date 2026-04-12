@@ -1,0 +1,7 @@
+//
+//  Debug.xcconfig
+//  iosApp
+//
+//  Created by shinji on 4/12/26.
+//
+SUPER_HERO_API_KEY = PLACE_KEY_HERE
