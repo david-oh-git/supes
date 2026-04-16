@@ -1,7 +1,9 @@
 package io.davidosemwota.supes.models
 
 import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class Appearance(
     val gender: String? = null,
     val race: String? = null,

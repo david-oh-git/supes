@@ -1,5 +1,9 @@
 package io.davidosemwota.supes.models
 
+import kotlinx.serialization.Serializable
+
+
+@Serializable
 data class PowerStats(
     val intelligence: String? = null,
     val strength: String? = null,

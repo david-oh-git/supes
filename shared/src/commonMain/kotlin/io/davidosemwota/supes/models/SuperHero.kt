@@ -1,8 +1,10 @@
 package io.davidosemwota.supes.models
 
 import kotlinx.serialization.SerialName
-import kotlin.jvm.JvmInline
+import kotlinx.serialization.Serializable
 
+
+@Serializable
 data class SuperHero(
     val id: String,
     val name: String,
@@ -15,5 +17,5 @@ data class SuperHero(
     val image: Image? = null,
 )
 
-@JvmInline
-value class Image(val url: String)
+@Serializable
+data class Image(val url: String)
