@@ -29,7 +29,13 @@ val sharedModule = module {
 
     single { Dispatchers.IO }
 
-    single<SuperHeroApiImpl>() bind SuperHeroApi::class
+    single<SuperHeroApi>{
+        SuperHeroApiImpl(get(),get())
+    }
+}
 
-    single<SuperHeroRepositoryImpl>() bind SuperHeroRepository::class
+val repositoryModule = module {
+    single<SuperHeroRepository> {
+        SuperHeroRepositoryImpl(get(),get())
+    }
 }
