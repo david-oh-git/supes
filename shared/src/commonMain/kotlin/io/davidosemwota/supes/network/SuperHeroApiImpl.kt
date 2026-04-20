@@ -15,7 +15,7 @@ class SuperHeroApiImpl(
 
     override suspend fun search(
         query: String
-    ): SearchResponse  = withContext(dispatcher) {
+    ): SearchResponse = withContext(dispatcher) {
         return@withContext  httpClient.get("${BASE_URL}${getSuperHeroKey().key}/search/$query").body()
     }
 
