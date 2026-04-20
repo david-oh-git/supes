@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinxSerialization)
 }
 
 kotlin {
@@ -21,6 +22,13 @@ kotlin {
             implementation(libs.androidx.compose.material3)
             implementation(libs.koin.androidx.compose)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
+
+            implementation(libs.androidx.navigation3.runtime)
+            implementation(libs.androidx.navigation3.ui)
+
+            implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+            implementation(libs.kotlinx.serialization.core)
+//            implementation(libs.androidx.material3.adaptive.navigation3)
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
