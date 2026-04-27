@@ -10,6 +10,7 @@ plugins {
     alias(libs.plugins.androidLibrary)
     alias(libs.plugins.kotlinxSerialization)
     alias(libs.plugins.sqldelight)
+    alias(libs.plugins.moko)
 }
 
 kotlin {
@@ -34,7 +35,27 @@ kotlin {
         iosTarget.binaries.framework {
             baseName = "Shared"
             isStatic = true
+
+            export(libs.moko.res)
         }
+    }
+
+    targets.withType<org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget> {
+        binaries.withType<org.jetbrains.kotlin.gradle.plugin.mpp.Framework> {
+            export(libs.moko.res)
+            export(libs.moko.compose)
+        }
+    }
+
+    tasks.register<Copy>("copyMokoBundleToXcode") {
+        description = "copy moko bundle to Xcode"
+        dependsOn("linkDebugFrameworkIosSimulatorArm64")
+
+        from(
+            "${layout.buildDirectory}/bin/iosSimulatorArm64/debugFramework/Shared.framework/"
+        )
+        include("*.bundle")
+        into("${projectDir}/../iosApp/iosApp/")
     }
 
     sourceSets {
@@ -51,6 +72,9 @@ kotlin {
             implementation(libs.kotlinx.datetime)
             implementation(project.dependencies.platform("io.insert-koin:koin-bom:4.2.0"))
             implementation(libs.koin.core)
+
+            api(libs.moko.res)
+            api(libs.moko.compose)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -61,18 +85,22 @@ kotlin {
             implementation(libs.ktor.client.android)
             implementation(libs.android.driver)
             implementation(libs.koin.android)
+
+            implementation(libs.moko.compose)
         }
 
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
             implementation(libs.native.driver)
+
+
         }
 
     }
 }
 
 val secretProperties = Properties().apply {
-    load(FileInputStream(file("$rootDir/secret.properties")))
+    load(FileInputStream(file("$rootDir/.gradle/secret.properties")))
 }
 
 android {
@@ -94,4 +122,9 @@ android {
     buildFeatures {
         buildConfig = true
     }
+}
+
+multiplatformResources {
+    resourcesPackage.set("io.davidosemwota.supes")
+    resourcesClassName.set("MokoRes")
 }

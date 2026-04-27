@@ -1,3 +1,4 @@
+
 import Shared
 import SwiftUI
 
@@ -5,6 +6,9 @@ struct ContentView: View {
     @State private var showContent = false
     var body: some View {
         VStack {
+            let welcomeMsg = I18nUtil().getWelcomeMessage().localized()
+
+            Text(welcomeMsg)
             Button("Click me!") {
                 withAnimation {
                     showContent = !showContent

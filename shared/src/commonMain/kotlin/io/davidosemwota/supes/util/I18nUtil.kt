@@ -1,0 +1,11 @@
+package io.davidosemwota.supes.util
+
+import dev.icerock.moko.resources.desc.Resource
+import dev.icerock.moko.resources.desc.StringDesc
+import io.davidosemwota.supes.MokoRes
+
+object I18nUtil {
+
+    fun getWelcomeMessage(): StringDesc = StringDesc.Resource(MokoRes.strings.welcome_msg)
+
+}

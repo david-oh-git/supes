@@ -15,6 +15,8 @@ kotlin {
         }
     }
 
+
+
     sourceSets {
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
@@ -29,8 +31,14 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodel.navigation3)
             implementation(libs.kotlinx.serialization.core)
 //            implementation(libs.androidx.material3.adaptive.navigation3)
+
+            implementation(libs.kotlinx.collections.immutable)
+
+            implementation(libs.moko.compose)
         }
         commonMain.dependencies {
+            implementation(project.dependencies.platform(libs.koin.bom))
+            
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui)
@@ -43,6 +51,8 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
+
+
     }
 }
 

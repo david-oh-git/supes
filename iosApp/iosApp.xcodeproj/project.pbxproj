@@ -8,6 +8,7 @@
 
 /* Begin PBXFileReference section */
 		B95F7AD01BE6F80B7050A642 /* supes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = supes.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D410131F2F9F7D8700B08702 /* supes:shared.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = "supes:shared.bundle"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -15,6 +16,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				"supes:shared.bundle",
 			);
 			target = FC51F27DDAC48F811CC5CA98 /* iosApp */;
 		};
@@ -58,6 +60,7 @@
 		A6A58D8093DA830F12B37ED6 = {
 			isa = PBXGroup;
 			children = (
+				D410131F2F9F7D8700B08702 /* supes:shared.bundle */,
 				D3048DA6D96FD7263D8E0E91 /* Configuration */,
 				566BCDC44132E6AA10753D44 /* iosApp */,
 				7FB8BD57B8E0DA83FF275795 /* Products */,
@@ -72,6 +75,7 @@
 			buildConfigurationList = 3C5177B0FC0C725D492FCB2B /* Build configuration list for PBXNativeTarget "iosApp" */;
 			buildPhases = (
 				6366F34D39036A1C7479DE21 /* Compile Kotlin Framework */,
+				D41013212F9F7DFC00B08702 /* Run Script */,
 				20B6123EE6A805CF3AD64932 /* Sources */,
 				304225D64ABE8391D787AEC8 /* Frameworks */,
 				FA789708B9BD42B606042898 /* Resources */,
@@ -153,6 +157,24 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
+		};
+		D41013212F9F7DFC00B08702 /* Run Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Run Script";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\n# Find and copy MOKO bundle into app bundle\nSHARED_FRAMEWORK=\"${SRCROOT}/../shared/build/bin/iosSimulatorArm64/debugFramework/Shared.framework\"\nBUNDLE_NAME=\"supes:shared.bundle\"\nDESTINATION=\"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app\"\n\nif [ -d \"${SHARED_FRAMEWORK}/${BUNDLE_NAME}\" ]; then\n    echo \"Copying MOKO bundle to app...\"\n    cp -rf \"${SHARED_FRAMEWORK}/${BUNDLE_NAME}\" \"${DESTINATION}/\"\n    echo \"MOKO bundle copied successfully\"\nelse\n    echo \"ERROR: MOKO bundle not found at ${SHARED_FRAMEWORK}/${BUNDLE_NAME}\"\n    exit 1\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
