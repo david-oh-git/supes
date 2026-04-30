@@ -68,10 +68,12 @@ kotlin {
             implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.serialization.kotlinx.json)
+            implementation(libs.ktor.client.logging)
             implementation(libs.runtime)
             implementation(libs.kotlinx.datetime)
             implementation(project.dependencies.platform("io.insert-koin:koin-bom:4.2.0"))
             implementation(libs.koin.core)
+            api("io.github.aakira:napier:2.7.1")
 
             api(libs.moko.res)
             api(libs.moko.compose)
@@ -93,7 +95,6 @@ kotlin {
             implementation(libs.ktor.client.darwin)
             implementation(libs.native.driver)
 
-
         }
 
     }
@@ -114,8 +115,8 @@ android {
         minSdk = libs.versions.android.minSdk.get().toInt()
         buildConfigField(
             "String",
-            "SUPERHERO_API_KEY",
-            "\"${secretProperties.getProperty("SUPERHERO_API_KEY") ?: ""}\""
+            "SUPER_HERO_API_KEY",
+            "\"${secretProperties.getProperty("SUPER_HERO_API_KEY") ?: "NULL"}\""
         )
     }
 
