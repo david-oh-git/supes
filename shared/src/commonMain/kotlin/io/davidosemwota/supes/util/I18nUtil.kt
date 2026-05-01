@@ -8,4 +8,6 @@ object I18nUtil {
 
     fun getWelcomeMessage(): StringDesc = StringDesc.Resource(MokoRes.strings.welcome_msg)
 
+    fun getSearchHint(): StringDesc = StringDesc.Resource(MokoRes.strings.search_hint)
+
 }

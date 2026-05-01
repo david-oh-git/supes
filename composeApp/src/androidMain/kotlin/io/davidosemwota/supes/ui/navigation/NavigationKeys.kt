@@ -1,6 +1,6 @@
 package io.davidosemwota.supes.ui.navigation
 
 
-data object Search
+data object SearchRouteKey
 
-data class SuperHero(val id: String)
+data class SuperHeroRouteKey(val id: Int)
