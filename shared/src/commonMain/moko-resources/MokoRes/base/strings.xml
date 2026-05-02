@@ -4,5 +4,7 @@
     <!-- Search -->
     <string name="welcome_msg">The Heroes</string>
     <string name="search_hint"> Search here ...</string>
+    <string name="search_button_desc">Search icon button</string>
+    <string name="heroes_title">Heroes</string>
 
 </resources>

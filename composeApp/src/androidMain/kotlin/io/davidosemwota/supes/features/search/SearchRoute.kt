@@ -96,7 +96,7 @@ internal fun SearchScreen(
                 ) {
                     Icon(
                         imageVector = Search,
-                        contentDescription = "Search icon button",
+                        contentDescription = stringResource(MokoRes.strings.search_button_desc),
                     )
                 }
 
@@ -159,7 +159,7 @@ internal fun SearchScreen(
                         Spacer(Modifier.width(8.dp))
 
                         Text(
-                            text = "Heroes",
+                            text = stringResource(MokoRes.strings.heroes_title),
                             style = MaterialTheme.typography.titleSmall,
                         )
 

@@ -10,4 +10,7 @@ object I18nUtil {
 
     fun getSearchHint(): StringDesc = StringDesc.Resource(MokoRes.strings.search_hint)
 
+    fun getSearchButtonDescription(): StringDesc = StringDesc.Resource(MokoRes.strings.search_button_desc)
+
+    fun getHeroesTitle(): StringDesc = StringDesc.Resource(MokoRes.strings.heroes_title)
 }
