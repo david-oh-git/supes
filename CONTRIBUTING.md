@@ -1,4 +1,18 @@
-# Commit message guidelines
+# Contributing to Supes
+
+Kotlin Multiplatform superhero search app for Android + iOS.
+
+## Architecture
+
+MVVM + unidirectional data flow across three layers. Business logic lives in the `:shared` KMP module; the platforms only render it.
+
+- `:shared/domain/` — models and the `SuperHeroRepository` interface.
+- `:shared/data/` — Ktor network layer (`SuperHeroApi`, DTOs); the SQLDelight local source lands here when the DB is wired.
+- Platform UI — thin ViewModels holding a `XxxUiState` + `XxxAction` pair that delegate to the repository. Compose (Android) and SwiftUI (iOS) features mirror each other.
+
+Rules: no business logic in views; keep the `SupesResult`/`safeNetworkCall` wrapper on network calls; repository interfaces live in `domain`, implementations in `data`. Wire-format DTOs currently live in `models/`; when a local data source is added, split DTOs from domain models with mappers.
+
+## Commit message guidelines
 
 Use Conventional Commits: `type(scope): summary`
 
