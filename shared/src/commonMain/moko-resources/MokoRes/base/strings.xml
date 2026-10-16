@@ -7,4 +7,13 @@
     <string name="search_button_desc">Search icon button</string>
     <string name="heroes_title">Heroes</string>
 
+
+    <string name="clear_btn_label">Clear text</string>
+
+    <!-- Errors -->
+    <string name="hero_not_found">No heroes found. Try another name.</string>
+    <string name="network_error">No connection. Check your network and try again.</string>
+    <string name="auth_error">Search is temporarily unavailable. Try again later.</string>
+    <string name="generic_error">Something went wrong. Try again.</string>
+
 </resources>

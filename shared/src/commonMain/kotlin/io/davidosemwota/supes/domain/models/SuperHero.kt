@@ -1,4 +1,4 @@
-package io.davidosemwota.supes.models
+package io.davidosemwota.supes.domain.models
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

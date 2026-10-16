@@ -1,7 +1,7 @@
 package io.davidosemwota.supes.util
 
-import io.davidosemwota.supes.models.SupesError
-import io.davidosemwota.supes.models.SupesResult
+import io.davidosemwota.supes.domain.models.SupesError
+import io.davidosemwota.supes.domain.models.SupesResult
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond

@@ -1,6 +1,6 @@
 package io.davidosemwota.supes.network
 
-import io.davidosemwota.supes.models.SearchResponse
+import io.davidosemwota.supes.domain.models.SearchResponse
 
 interface SuperHeroApi {
 

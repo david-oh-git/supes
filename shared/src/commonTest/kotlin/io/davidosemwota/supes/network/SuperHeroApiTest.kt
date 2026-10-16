@@ -7,7 +7,6 @@ import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.utils.io.*
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlin.test.BeforeTest
@@ -45,7 +44,6 @@ internal class SuperHeroApiTest {
         }
 
         api = SuperHeroApiImpl(
-            dispatcher = Dispatchers.Unconfined,
             httpClient = httpClient,
         )
     }

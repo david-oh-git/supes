@@ -1,7 +1,7 @@
-package io.davidosemwota.supes.repositories
+package io.davidosemwota.supes.domain.repositories
 
-import io.davidosemwota.supes.models.SuperHero
-import io.davidosemwota.supes.models.SupesResult
+import io.davidosemwota.supes.domain.models.SuperHero
+import io.davidosemwota.supes.domain.models.SupesResult
 
 interface SuperHeroRepository {
 

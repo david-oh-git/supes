@@ -3,14 +3,13 @@ package io.davidosemwota.supes.di
 import io.davidosemwota.supes.common.NETWORK_TAG
 import io.davidosemwota.supes.network.SuperHeroApi
 import io.davidosemwota.supes.network.SuperHeroApiImpl
-import io.davidosemwota.supes.repositories.SuperHeroRepository
+import io.davidosemwota.supes.domain.repositories.SuperHeroRepository
 import io.davidosemwota.supes.repositories.SuperHeroRepositoryImpl
 import io.github.aakira.napier.Napier
 import io.ktor.client.*
 import io.ktor.client.plugins.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.client.plugins.logging.*
-import io.ktor.client.statement.*
 import io.ktor.serialization.kotlinx.json.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -21,6 +20,8 @@ import org.koin.dsl.module
 val sharedModule = module {
     single<HttpClient>{
         HttpClient {
+            expectSuccess = true
+
             install(Logging) {
                 logger =  object: Logger {
                     override fun log(message: String) {
@@ -31,19 +32,8 @@ val sharedModule = module {
             }
 
             HttpResponseValidator {
-                validateResponse { response: HttpResponse ->
-                    val statusCode = response.status.value
-                    Napier.v("Status code: $statusCode", null, NETWORK_TAG)
-                    if (statusCode >= 400) {
-                        // Log the error
-                        Napier.v("HTTP Error: $statusCode")
-                        // Optionally throw to handle in try-catch
-
-                    }
-                }
                 handleResponseException { cause: Throwable ->
-                    // Log exceptions (e.g., network errors)
-                    Napier.v("Exception: ${cause.message}")
+                    Napier.e("HTTP exception: ${cause.message}", cause, NETWORK_TAG)
                     throw cause
                 }
             }
@@ -59,7 +49,7 @@ val sharedModule = module {
     single { Dispatchers.IO }
 
     single<SuperHeroApi>{
-        SuperHeroApiImpl(get(),get())
+        SuperHeroApiImpl(get())
     }
 }
 

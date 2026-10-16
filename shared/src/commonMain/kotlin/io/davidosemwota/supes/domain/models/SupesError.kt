@@ -1,4 +1,4 @@
-package io.davidosemwota.supes.models
+package io.davidosemwota.supes.domain.models
 
 sealed interface SupesError {
 
