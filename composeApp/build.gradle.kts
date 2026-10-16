@@ -51,6 +51,14 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
+        androidUnitTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.androidx.compose.ui.test.junit4)
+            implementation(libs.androidx.test.core)
+            implementation(libs.androidx.testExt.junit)
+            implementation(libs.junit)
+            implementation(libs.robolectric)
+        }
 
 
     }
@@ -84,9 +92,14 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures.buildConfig = true
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+        }
+    }
 }
 
 dependencies {
     debugImplementation(libs.compose.uiTooling)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
-

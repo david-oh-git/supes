@@ -2,10 +2,16 @@ package io.davidosemwota.supes.features.search
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.davidosemwota.supes.models.SupesResult
-import io.davidosemwota.supes.repositories.SuperHeroRepository
-import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.flow.*
+import io.davidosemwota.supes.domain.models.SupesResult
+import io.davidosemwota.supes.domain.repositories.SuperHeroRepository
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class SearchViewModel(
@@ -13,57 +19,37 @@ class SearchViewModel(
 ) : ViewModel() {
 
     private val _state: MutableStateFlow<SearchState> = MutableStateFlow(SearchState())
-    val state: StateFlow<SearchState>
-        get() = _state.asStateFlow()
+    val state: StateFlow<SearchState> = _state.asStateFlow()
 
-    private val _action = MutableSharedFlow<SearchRouteActions>()
-    val action: SharedFlow<SearchRouteActions> = _action.asSharedFlow()
+    private val _effect: Channel<SearchEffect> = Channel(Channel.BUFFERED)
+    val effect: Flow<SearchEffect> = _effect.receiveAsFlow()
 
-    fun sendAction(action: SearchRouteActions) {
-        viewModelScope.launch { _action.emit(action) }
-    }
+    private var searchJob: Job? = null
 
-    fun onLoading(isLoading: Boolean) {
-        _state.update {
-            it.copy(isLoading = isLoading)
+    fun onIntent(intent: SearchIntent) {
+        _state.update { SearchReducer.reduce(it, intent) }
+
+        when (intent) {
+            is SearchIntent.QueryChanged -> Unit
+
+            is SearchIntent.HeroSelected -> _effect.trySend(SearchEffect.NavigateToHero(intent.id))
+
+            SearchIntent.SearchSubmitted -> search()
         }
     }
 
-    fun onSearchTextChanged(text: String) {
-        _state.update {
-            it.copy(
-                searchText = text,
-                searchTextErrorState = false
-            )
-        }
-    }
+    private fun search() {
+        val query = _state.value.query
+        if (query.isBlank()) return
 
-    fun onInvalidSearchText() {
-        _state.update {
-            it.copy(searchTextErrorState = true)
-        }
-    }
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
+            when (val result = superHeroRepository.search(query)) {
+                is SupesResult.Success -> _state.update { SearchReducer.reduce(it, result) }
 
-    fun search() {
-        viewModelScope.launch {
-            val currentState = _state.value
-            if (!currentState.isSearchTextValid) {
-                sendAction(SearchRouteActions.InvalidSearchText)
-                return@launch
-            }
-            onLoading(true)
-            when (val response = superHeroRepository.search(currentState.searchText)) {
-                is SupesResult.Error -> {
-                    onLoading(false)
-                    sendAction(SearchRouteActions.ShowMessage(response.exception.localizedMessage ?: "Unknown error"))
-                }
-                is SupesResult.Success -> {
-                    _state.update {
-                        it.copy(
-                            superHeroes = response.data.toImmutableList(),
-                            isLoading = false,
-                        )
-                    }
+                is SupesResult.Failure -> {
+                    _state.update { SearchReducer.reduce(it, result) }
+                    _effect.send(SearchEffect.ShowError(result.error))
                 }
             }
         }

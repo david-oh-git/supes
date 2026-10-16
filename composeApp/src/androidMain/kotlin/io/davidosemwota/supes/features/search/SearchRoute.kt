@@ -12,41 +12,42 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.icerock.moko.resources.compose.stringResource
 import io.davidosemwota.supes.MokoRes
-import io.davidosemwota.supes.models.SuperHero
+import io.davidosemwota.supes.domain.models.SuperHero
 import io.davidosemwota.supes.ui.designsystem.components.GeneralPreview
 import io.davidosemwota.supes.ui.designsystem.components.PreviewComposable
 import io.davidosemwota.supes.ui.designsystem.components.SupesLoading
 import io.davidosemwota.supes.ui.designsystem.components.icons.Search
-import io.github.aakira.napier.Napier
+import io.davidosemwota.supes.util.I18nUtil
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
 internal fun SearchRoute(
-    onNavigateToSuperHeroRoute: (id: Int) -> Unit,
+    onNavigateToSuperHeroRoute: (id: String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SearchViewModel = koinViewModel<SearchViewModel>()
 ) {
     val state: SearchState by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
-    LaunchedEffect(Unit) {
-        viewModel.action.collect { action ->
-            onAction(
-                action = action,
-                viewModel = viewModel,
-                onNavigateToSuperHeroRoute = onNavigateToSuperHeroRoute,
-                showMessage = { message ->
-                    scope.launch { snackbarHostState.showSnackbar(message) }
+    LaunchedEffect(viewModel) {
+        viewModel.effect.collect { effect ->
+            when (effect) {
+                is SearchEffect.NavigateToHero -> onNavigateToSuperHeroRoute(effect.id)
+
+                is SearchEffect.ShowError -> {
+                    val message = I18nUtil.getErrorMessage(effect.error).toString(context)
+                    launch { snackbarHostState.showSnackbar(message) }
                 }
-            )
+            }
         }
     }
 
@@ -57,7 +58,7 @@ internal fun SearchRoute(
     ) { innerPadding ->
         SearchScreen(
             state = state,
-            onAction = viewModel::sendAction,
+            onIntent = viewModel::onIntent,
             modifier = Modifier.padding(innerPadding),
         )
     }
@@ -67,7 +68,7 @@ internal fun SearchRoute(
 @Composable
 internal fun SearchScreen(
     state: SearchState,
-    onAction: (SearchRouteActions) -> Unit,
+    onIntent: (SearchIntent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -87,12 +88,12 @@ internal fun SearchScreen(
         Spacer(modifier = Modifier.height(24.dp))
         
         OutlinedTextField(
-            value = state.searchText,
-            onValueChange = { onAction(SearchRouteActions.OnSearchTextChange(it)) },
+            value = state.query,
+            onValueChange = { onIntent(SearchIntent.QueryChanged(it)) },
             label = { Text(stringResource(MokoRes.strings.search_hint)) },
             trailingIcon = {
                 IconButton(
-                    onClick = { onAction(SearchRouteActions.Search) }
+                    onClick = { onIntent(SearchIntent.SearchSubmitted) }
                 ) {
                     Icon(
                         imageVector = Search,
@@ -103,17 +104,17 @@ internal fun SearchScreen(
             },
             maxLines = 1,
             enabled = !state.isLoading,
-            isError = state.searchTextErrorState,
+            isError = state.queryError,
             keyboardActions = KeyboardActions(
-                onSearch = { onAction(SearchRouteActions.Search) },
-                onDone = { onAction(SearchRouteActions.Search) }
+                onSearch = { onIntent(SearchIntent.SearchSubmitted) },
+                onDone = { onIntent(SearchIntent.SearchSubmitted) }
             ),
             keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Search),
             modifier = Modifier
                 .fillMaxWidth()
                 .onKeyEvent { event ->
                     if (event.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_ENTER) {
-                        onAction(SearchRouteActions.Search)
+                        onIntent(SearchIntent.SearchSubmitted)
                         true
                     } else false
                 },
@@ -138,7 +139,7 @@ internal fun SearchScreen(
             modifier = Modifier.fillMaxWidth(),
             enter = fadeIn() + slideInVertically(),
             exit = fadeOut() + slideOutVertically(),
-            visible = !state.isLoading && state.superHeroes.isNotEmpty(),
+            visible = !state.isLoading && state.heroes.isNotEmpty(),
         ) {
             LazyColumn(
                 modifier = Modifier.fillMaxWidth(),
@@ -177,14 +178,14 @@ internal fun SearchScreen(
 
                 item { Spacer(modifier = Modifier.height(4.dp)) }
                 items(
-                     count = state.superHeroes.size,
-                    key = { index -> state.superHeroes[index].id }
+                    count = state.heroes.size,
+                    key = { index -> state.heroes[index].id }
                 ) { index ->
-                    val superHero = state.superHeroes[index]
+                    val superHero = state.heroes[index]
 
                     HeroItem(
-                        hero = state.superHeroes[index],
-                        onNavigateToSuperHeroRoute = { onAction(SearchRouteActions.NavigateToSuperHero(superHero.id.toInt())) },
+                        hero = superHero,
+                        onClick = { onIntent(SearchIntent.HeroSelected(superHero.id)) },
                         modifier = Modifier
                             .padding(vertical = 8.dp),
                     )
@@ -202,7 +203,7 @@ internal fun SearchScreen(
 @Composable
 internal fun HeroItem(
     hero: SuperHero,
-    onNavigateToSuperHeroRoute: (id: Int) -> Unit,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -214,7 +215,7 @@ internal fun HeroItem(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(8.dp)
-                .clickable { onNavigateToSuperHeroRoute(hero.id.toInt()) },
+                .clickable(onClick = onClick),
         ) {
             Text(
                 text = hero.name,
@@ -238,7 +239,7 @@ private fun PreviewSearchScreen(
     PreviewComposable {
         SearchScreen(
             state = SearchState(),
-            onAction = {},
+            onIntent = {},
             modifier = modifier
         )
     }
