@@ -1,11 +1,11 @@
-package io.davidosemwota.supes.repositories
+package io.davidosemwota.supes.data.repositories
 
 import io.davidosemwota.supes.data.remote.dto.SearchResponseDto
 import io.davidosemwota.supes.data.remote.dto.SuperHeroDto
 import io.davidosemwota.supes.domain.models.SuperHero
 import io.davidosemwota.supes.domain.models.SupesError
 import io.davidosemwota.supes.domain.models.SupesResult
-import io.davidosemwota.supes.network.SuperHeroApi
+import io.davidosemwota.supes.data.remote.SuperHeroApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking

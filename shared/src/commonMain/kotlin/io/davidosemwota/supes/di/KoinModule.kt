@@ -1,10 +1,10 @@
 package io.davidosemwota.supes.di
 
 import io.davidosemwota.supes.common.NETWORK_TAG
-import io.davidosemwota.supes.network.SuperHeroApi
-import io.davidosemwota.supes.network.SuperHeroApiImpl
+import io.davidosemwota.supes.data.remote.SuperHeroApi
+import io.davidosemwota.supes.data.remote.SuperHeroApiImpl
 import io.davidosemwota.supes.domain.repositories.SuperHeroRepository
-import io.davidosemwota.supes.repositories.SuperHeroRepositoryImpl
+import io.davidosemwota.supes.data.repositories.SuperHeroRepositoryImpl
 import io.github.aakira.napier.Napier
 import io.ktor.client.*
 import io.ktor.client.plugins.*

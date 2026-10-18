@@ -1,4 +1,4 @@
-package io.davidosemwota.supes.repositories
+package io.davidosemwota.supes.data.repositories
 
 import io.davidosemwota.supes.common.NETWORK_TAG
 import io.davidosemwota.supes.data.remote.mapper.toDomain
@@ -6,7 +6,7 @@ import io.davidosemwota.supes.domain.models.SuperHero
 import io.davidosemwota.supes.domain.models.SupesError
 import io.davidosemwota.supes.domain.models.SupesResult
 import io.davidosemwota.supes.domain.repositories.SuperHeroRepository
-import io.davidosemwota.supes.network.SuperHeroApi
+import io.davidosemwota.supes.data.remote.SuperHeroApi
 import io.davidosemwota.supes.util.safeNetworkCall
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.CoroutineDispatcher

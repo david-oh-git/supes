@@ -1,7 +1,7 @@
-package io.davidosemwota.supes.network
+package io.davidosemwota.supes.data.remote
 
 import io.davidosemwota.supes.getSuperHeroKey
-import io.davidosemwota.supes.network.SuperHeroApiImpl.Companion.BASE_URL
+import io.davidosemwota.supes.data.remote.SuperHeroApiImpl.Companion.BASE_URL
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get

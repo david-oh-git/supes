@@ -1,4 +1,4 @@
-package io.davidosemwota.supes.network
+package io.davidosemwota.supes.data.remote
 
 import io.davidosemwota.supes.data.remote.dto.SearchResponseDto
 
