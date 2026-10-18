@@ -15,6 +15,10 @@ object I18nUtil {
 
     fun getHeroesTitle(): StringDesc = StringDesc.Resource(MokoRes.strings.heroes_title)
 
+    fun getSearchQueryError(): StringDesc = StringDesc.Resource(MokoRes.strings.search_query_error)
+
+    fun getClearButtonLabel(): StringDesc = StringDesc.Resource(MokoRes.strings.clear_btn_label)
+
     fun getErrorMessage(error: SupesError): StringDesc = when (error) {
         SupesError.NotFound -> StringDesc.Resource(MokoRes.strings.hero_not_found)
         SupesError.Network -> StringDesc.Resource(MokoRes.strings.network_error)

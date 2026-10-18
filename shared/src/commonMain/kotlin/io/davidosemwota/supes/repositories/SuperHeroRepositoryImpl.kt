@@ -1,6 +1,7 @@
 package io.davidosemwota.supes.repositories
 
 import io.davidosemwota.supes.common.NETWORK_TAG
+import io.davidosemwota.supes.data.remote.mapper.toDomain
 import io.davidosemwota.supes.domain.models.SuperHero
 import io.davidosemwota.supes.domain.models.SupesError
 import io.davidosemwota.supes.domain.models.SupesResult
@@ -21,7 +22,7 @@ class SuperHeroRepositoryImpl(
         return safeNetworkCall(dispatcher) {
             val response = superHeroApi.search(query)
             when (response.response) {
-                RESPONSE_SUCCESS -> SupesResult.Success(response.results.orEmpty())
+                RESPONSE_SUCCESS -> SupesResult.Success(response.results.orEmpty().map { it.toDomain() })
 
                 RESPONSE_ERROR -> {
                     Napier.w("Search rejected: ${response.error}", null, NETWORK_TAG)

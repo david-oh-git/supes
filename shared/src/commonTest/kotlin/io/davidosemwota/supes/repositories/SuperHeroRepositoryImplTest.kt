@@ -1,6 +1,7 @@
 package io.davidosemwota.supes.repositories
 
-import io.davidosemwota.supes.domain.models.SearchResponse
+import io.davidosemwota.supes.data.remote.dto.SearchResponseDto
+import io.davidosemwota.supes.data.remote.dto.SuperHeroDto
 import io.davidosemwota.supes.domain.models.SuperHero
 import io.davidosemwota.supes.domain.models.SupesError
 import io.davidosemwota.supes.domain.models.SupesResult
@@ -17,7 +18,10 @@ internal class SuperHeroRepositoryImplTest {
     fun `successful search returns the heroes`(): Unit = runBlocking {
         val hero = SuperHero(id = "69", name = "Batman")
         val api = FakeSuperHeroApi(
-            response = SearchResponse(response = "success", results = listOf(hero))
+            response = SearchResponseDto(
+                response = "success",
+                results = listOf(SuperHeroDto(id = "69", name = "Batman"))
+            )
         )
 
         val result = repository(api).search("batman")
@@ -27,7 +31,7 @@ internal class SuperHeroRepositoryImplTest {
 
     @Test
     fun `successful search with no results returns an empty list`(): Unit = runBlocking {
-        val api = FakeSuperHeroApi(response = SearchResponse(response = "success"))
+        val api = FakeSuperHeroApi(response = SearchResponseDto(response = "success"))
 
         val result = repository(api).search("batman")
 
@@ -37,7 +41,7 @@ internal class SuperHeroRepositoryImplTest {
     @Test
     fun `api error payload is reported as not found`(): Unit = runBlocking {
         val api = FakeSuperHeroApi(
-            response = SearchResponse(
+            response = SearchResponseDto(
                 response = "error",
                 error = "character with given name not found"
             )
@@ -51,7 +55,7 @@ internal class SuperHeroRepositoryImplTest {
     @Test
     fun `unrecognised response is reported as an invalid response not an empty success`(): Unit =
         runBlocking {
-            val api = FakeSuperHeroApi(response = SearchResponse(response = null))
+            val api = FakeSuperHeroApi(response = SearchResponseDto(response = null))
 
             val result = repository(api).search("batman")
 
@@ -60,7 +64,7 @@ internal class SuperHeroRepositoryImplTest {
 
     @Test
     fun `blank query short circuits without hitting the api`(): Unit = runBlocking {
-        val api = FakeSuperHeroApi(response = SearchResponse(response = "success"))
+        val api = FakeSuperHeroApi(response = SearchResponseDto(response = "success"))
 
         val result = repository(api).search("   ")
 
@@ -95,17 +99,17 @@ internal class SuperHeroRepositoryImplTest {
         SuperHeroRepositoryImpl(dispatcher = Dispatchers.Unconfined, superHeroApi = api)
 
     private class FakeSuperHeroApi(
-        private val response: SearchResponse? = null,
+        private val response: SearchResponseDto? = null,
         private val failure: Throwable? = null,
     ) : SuperHeroApi {
 
         var searchCalls: Int = 0
             private set
 
-        override suspend fun search(query: String): SearchResponse {
+        override suspend fun search(query: String): SearchResponseDto {
             searchCalls++
             failure?.let { throw it }
-            return response ?: SearchResponse(response = "success")
+            return response ?: SearchResponseDto(response = "success")
         }
     }
 }

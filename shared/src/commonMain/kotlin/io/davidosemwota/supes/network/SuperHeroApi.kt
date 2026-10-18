@@ -1,11 +1,11 @@
 package io.davidosemwota.supes.network
 
-import io.davidosemwota.supes.domain.models.SearchResponse
+import io.davidosemwota.supes.data.remote.dto.SearchResponseDto
 
 interface SuperHeroApi {
 
     suspend fun search(
         query: String,
-    ): SearchResponse
+    ): SearchResponseDto
 
 }

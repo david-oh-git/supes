@@ -1,11 +1,11 @@
-package io.davidosemwota.supes.domain.models
+package io.davidosemwota.supes.data.remote.dto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 
 @Serializable
-data class SearchResponse(
+data class SearchResponseDto(
     @SerialName("response")
     val response: String? = null,
     @SerialName("error")
@@ -13,5 +13,5 @@ data class SearchResponse(
     @SerialName("results-for")
     val searchQuery: String? = null,
     @SerialName("results")
-    val results: List<SuperHero>? = null
+    val results: List<SuperHeroDto>? = null
 )

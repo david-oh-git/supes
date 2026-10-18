@@ -1,6 +1,6 @@
 package io.davidosemwota.supes.network
 
-import io.davidosemwota.supes.domain.models.SearchResponse
+import io.davidosemwota.supes.data.remote.dto.SearchResponseDto
 import io.ktor.client.*
 
 class SuperHeroApiImpl(
@@ -9,7 +9,7 @@ class SuperHeroApiImpl(
 
     override suspend fun search(
         query: String
-    ): SearchResponse = httpClient.searchHeroes(query)
+    ): SearchResponseDto = httpClient.searchHeroes(query)
 
     companion object {
         const val BASE_URL = "https://superheroapi.com/api/"
