@@ -2,6 +2,7 @@ package io.davidosemwota.supes.util
 
 import io.davidosemwota.supes.domain.models.SupesError
 import io.davidosemwota.supes.domain.models.SupesResult
+import io.github.aakira.napier.Napier
 import io.ktor.client.plugins.ResponseException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -21,6 +22,7 @@ suspend fun <T> safeNetworkCall(
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
+        Napier.w("Network call failed: ${e.message}")
         SupesResult.Failure(e.toSupesError())
     }
 }
