@@ -8,5 +8,7 @@
 	<array>
 		<string>en</string>
 	</array>
+    <key>SUPERHERO_API_KEY</key>
+    <string>$(SUPERHERO_API_KEY)</string>
 </dict>
 </plist>
