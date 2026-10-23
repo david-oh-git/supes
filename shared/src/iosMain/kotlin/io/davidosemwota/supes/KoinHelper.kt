@@ -3,8 +3,6 @@ package io.davidosemwota.supes
 import io.davidosemwota.supes.di.repositoryModule
 import io.davidosemwota.supes.di.sharedModule
 import io.davidosemwota.supes.domain.repositories.SuperHeroRepository
-import io.github.aakira.napier.DebugAntilog
-import io.github.aakira.napier.Napier
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import org.koin.core.context.startKoin
@@ -21,7 +19,6 @@ val iosModule = module {
 }
 
 fun initKoin() {
-    Napier.base(DebugAntilog())
     startKoin {
         modules(
             iosModule,

@@ -3,7 +3,15 @@ package io.davidosemwota.supes.util
 import io.github.aakira.napier.DebugAntilog
 import io.github.aakira.napier.Napier
 
-fun initNapier() {
-    Napier.base(DebugAntilog())
-}
+expect val isDebugBuild: Boolean
 
+private var isNapierInitialized = false
+
+fun initNapier() {
+    if (isNapierInitialized) return
+    isNapierInitialized = true
+
+    if (isDebugBuild) {
+        Napier.base(DebugAntilog())
+    }
+}
