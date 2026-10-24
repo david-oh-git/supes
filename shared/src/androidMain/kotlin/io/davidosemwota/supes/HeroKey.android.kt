@@ -9,4 +9,4 @@ class AndroidSuperHeroKey : SuperHeroKey {
         get() = BuildConfig.SUPER_HERO_API_KEY
 }
 
-actual fun getSuperHeroKey():SuperHeroKey = AndroidSuperHeroKey()
+actual fun getSuperHeroKey(): SuperHeroKey = AndroidSuperHeroKey()

@@ -14,14 +14,9 @@ class KoinHelper : KoinComponent {
     fun superHeroRepository(): SuperHeroRepository = get()
 }
 
-val iosModule = module {
-
-}
-
 fun initKoin() {
     startKoin {
         modules(
-            iosModule,
             sharedModule,
             repositoryModule,
         )
