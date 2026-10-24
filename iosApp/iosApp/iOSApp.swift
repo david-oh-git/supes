@@ -6,28 +6,30 @@ import Shared
 struct iOSApp: App {
 
     init() {
-        loadMokoResourcesBundle()
+        SupesFont.register()
+        KoinHelperKt.doInitKoinIfNeeded()
+        NapierHelperKt.doInitNapier()
     }
 
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            rootView
         }
+    }
+
+    @ViewBuilder
+    private var rootView: some View {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-uiTestHarness") {
+            SupesTextFieldHarnessView()
+        } else {
+            SupesMainView()
+        }
+        #else
+        SupesMainView()
+        #endif
     }
 }
 
-private func loadMokoResourcesBundle() {
-    let mainBundle = Bundle.main
 
-    print("Main bundle path: \(mainBundle.bundlePath)")
-
-    // recursively list everything in the app bundle
-    let fileManager = FileManager.default
-    if let enumerator = fileManager.enumerator(atPath: mainBundle.bundlePath) {
-        print("Full app bundle contents:")
-        while let file = enumerator.nextObject() as? String {
-            print("  → \(file)")
-        }
-    }
-}
